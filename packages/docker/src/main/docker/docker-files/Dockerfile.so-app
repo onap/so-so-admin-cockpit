@@ -8,17 +8,13 @@ ENV HTTPS_PROXY=$https_proxy
 ENV https_proxy=$HTTPS_PROXY
 
 USER root
-RUN mkdir -p /app/config
-RUN mkdir -p /app/certificates
-RUN mkdir -p /app/logs
-RUN mkdir -p /app/ca-certificates
+RUN mkdir -p /app/config /app/certificates /app/logs /app/ca-certificates \
+    && chown so:so /app /app/config /app/certificates /app/logs /app/ca-certificates
 
-COPY maven/app.jar /app
-COPY configs/logging/logback-spring.xml /app
-COPY scripts/start-app.sh /app
+COPY --chown=so:so maven/app.jar /app/
+COPY --chown=so:so configs/logging/logback-spring.xml scripts/start-app.sh /app/
 COPY scripts/wait-for.sh /app
-COPY ca-certificates/onap-ca.crt /app/ca-certificates/onap-ca.crt
-RUN chown -R so:so /app
+COPY --chown=so:so ca-certificates/onap-ca.crt /app/ca-certificates/onap-ca.crt
 
 USER so
 # Springboot configuration (required)
