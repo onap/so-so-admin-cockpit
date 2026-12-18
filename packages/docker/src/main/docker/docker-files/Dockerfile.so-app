@@ -13,7 +13,6 @@ RUN mkdir -p /app/config /app/certificates /app/logs /app/ca-certificates \
 
 COPY --chown=so:so maven/app.jar /app/
 COPY --chown=so:so configs/logging/logback-spring.xml scripts/start-app.sh /app/
-COPY scripts/wait-for.sh /app
 COPY --chown=so:so ca-certificates/onap-ca.crt /app/ca-certificates/onap-ca.crt
 
 USER so
