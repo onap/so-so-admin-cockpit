@@ -1,4 +1,4 @@
-FROM onap/so/base-image:1.0
+FROM eclipse-temurin:17-jre-alpine
 
 ARG http_proxy
 ENV HTTP_PROXY=$http_proxy
@@ -8,6 +8,15 @@ ENV HTTPS_PROXY=$https_proxy
 ENV https_proxy=$HTTPS_PROXY
 
 USER root
+RUN apk --no-cache add apache2-utils java-cacerts
+
+# Use the system-managed Java truststore.
+RUN set -eux; \
+    rm -rf "$JAVA_HOME/lib/security/cacerts"; \
+    ln -sT /etc/ssl/certs/java/cacerts "$JAVA_HOME/lib/security/cacerts"
+
+RUN addgroup -g 1000 so && adduser -S -u 1000 -G so -s /bin/sh so
+
 RUN mkdir -p /app/config /app/certificates /app/logs /app/ca-certificates \
     && chown so:so /app /app/config /app/certificates /app/logs /app/ca-certificates
 
