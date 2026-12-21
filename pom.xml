@@ -18,7 +18,29 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <equals.verifier.version>3.19.4</equals.verifier.version>
         <so-core-version>1.22.0</so-core-version>
+        <tomcat.version>10.1.63</tomcat.version>
     </properties>
+
+    <!-- Pin the embedded modules together because the SO parent imports the Spring Boot BOM. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-core</artifactId>
+                <version>${tomcat.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-el</artifactId>
+                <version>${tomcat.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-websocket</artifactId>
+                <version>${tomcat.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <build>
         <plugins>
