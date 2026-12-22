@@ -1,9 +1,4 @@
 server:
-  ssl:
-    keyStore: classpath:org.onap.so.p12
-    keyStorePassword: 6IxlmmPs:HqNhzVP#VFuSs,%
-    trustStore: classpath:org.onap.so.trust.jks
-    trustStorePassword: 72z0TFN&xfSR;;&NrIP^QB,^
   port: 9091
   tomcat:
     threads:
@@ -13,32 +8,18 @@ camunda:
     api:
       url: http://so-bpmn-infra.onap:8081/sobpmnengine/engine/
       engine: default
-      auth: Basic YXBpaEJwbW46cGFzc3dvcmQxJA==
 mso:
   database:
     rest:
       api:
         url: http://so-request-db-adapter.onap:8083/infraActiveRequests/
-        auth: Basic YnBlbDpwYXNzd29yZDEk
   catalog:
     db:
       endpoint: http://so-catalog-db-adapter.onap:8082/ecomp/mso/catalog
       spring:
         endpoint: http://so-catalog-db-adapter.onap:8082
-  db:
-    auth: Basic YnBlbDpwYXNzd29yZDEk
-so:
-  auth:
-    username: bpel
-    password: password1$
 spring:
   main:
     allow-bean-definition-overriding: true
-  security:
-    usercredentials:
-      -
-        username: demo
-        password: '$2a$10$ndkDhATUid4a3g0JJVRv2esX4rtB.vzCn7iBhKyR1qZ/wDdvNzjTS'
-        role: GUI-Client
 bpmn: 
    url: http://so-bpmn-infra.onap:8081/mso/hotmanagement
