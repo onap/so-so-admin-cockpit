@@ -9,6 +9,16 @@
     <artifactId>so-admin-cockpit-monitoring-workflow-service</artifactId>
     <name>SO Admin Cockpit Monitoring Workflow Service</name>
 
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.javassist</groupId>
+                <artifactId>javassist</artifactId>
+                <version>3.30.2-GA</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.onap.so.so-admin-cockpit.monitoring.workflow</groupId>
